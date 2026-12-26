@@ -50,6 +50,8 @@ There is no comparison with other people: no reliable norm for adults reading in
 
 Starts at the measured speed, or at 200 wpm before the first measurement. After a practice text with four questions: all correct raises it 5%, one wrong keeps it, two or more wrong lower it 10%. Each technique has its own pace.
 
+During a guided reading, **Mais devagar** (Slower) and **Mais rápido** (Faster) change the pace by 10 wpm without losing the place, within the same limits. The chosen pace is kept, and the next adjustment starts from it. Free reading has no buttons, because its pace belongs to the reader.
+
 ## Daily progress
 
 - **Goal:** 5, 10, 15, or 20 minutes of reading a day; 10 by default. Questions do not count, and a forgotten phone does not add time.

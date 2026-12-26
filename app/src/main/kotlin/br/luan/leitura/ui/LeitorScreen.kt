@@ -7,6 +7,7 @@ import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -41,9 +42,11 @@ import br.luan.familia.AppIcons
 import br.luan.familia.AppTopBar
 import br.luan.familia.BottomActions
 import br.luan.familia.Familia
+import br.luan.familia.IconAction
 import br.luan.familia.PrimaryButton
 import br.luan.familia.SecondaryButton
 import br.luan.familia.Space
+import br.luan.familia.tabular
 import br.luan.leitura.Leitura
 import br.luan.leitura.Modelo
 import br.luan.leitura.regras.Pausa
@@ -71,7 +74,12 @@ fun LeitorScreen(modelo: Modelo, l: Leitura, letra: Float) {
     Scaffold(
         containerColor = Familia.tokens.bg,
         topBar = { AppTopBar(if (l.teste > 0) "Texto ${l.ordem} de 3" else l.tecnica.rotulo, onBack = voltar) },
-        bottomBar = { Botoes(modelo, l) },
+        bottomBar = {
+            Column {
+                if (l.tecnica.guiada) Ritmo(modelo, l)
+                Botoes(modelo, l)
+            }
+        },
     ) { margem ->
         Box(Modifier.fillMaxSize().padding(margem), Alignment.TopCenter) {
             when {
@@ -95,6 +103,23 @@ fun LeitorScreen(modelo: Modelo, l: Leitura, letra: Float) {
         }, dismiss = "Continuar lendo") {
             Text("Este texto já foi visto e não vai contar. Os outros continuam guardados.", style = MaterialTheme.typography.bodyLarge)
         }
+    }
+}
+
+/** Mais devagar e mais rápido, sem parar a leitura. Só onde o ritmo é do app: na leitura livre, ele é da pessoa. */
+@Composable
+private fun Ritmo(modelo: Modelo, l: Leitura) {
+    // No fim do texto não há mais o que acelerar.
+    val lendo = !l.chegouAoFim || l.andando
+    Row(Modifier.fillMaxWidth().padding(horizontal = Space.screen), Arrangement.Center, Alignment.CenterVertically) {
+        IconAction(AppIcons.Minus, "Mais devagar", { modelo.mudarRitmo(l, -1) }, enabled = lendo && modelo.podeMudarRitmo(l, -1))
+        Text(
+            "${l.ppm} palavras por minuto",
+            Modifier.padding(horizontal = Space.s),
+            style = MaterialTheme.typography.bodyMedium.tabular(),
+            color = Familia.tokens.text2,
+        )
+        IconAction(AppIcons.Plus, "Mais rápido", { modelo.mudarRitmo(l, 1) }, enabled = lendo && modelo.podeMudarRitmo(l, 1))
     }
 }
 

@@ -4,8 +4,8 @@ Updated on 2026-12-26. Every pull request updates this file.
 
 | | |
 |---|---|
-| Version in code | 0.2.0 |
-| Status | First version compiles and passes the automated tests; not yet seen or tried on a phone |
+| Version in code | 0.3.0 |
+| Status | 0.2.0 published and tried on a phone; 0.3.0 adds the speed control |
 
 ## Open items
 

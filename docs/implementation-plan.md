@@ -11,7 +11,7 @@ An item is checked only when it exists and its tests pass. A phase is done only 
 - [x] Measurement and progress screens
 - [x] Text pasted, shared, and from PDF
 - [x] One-tap widget
-- [ ] Review of the screens by eye: only automated tests have run so far
+- [x] Review of the screens by eye
 - [ ] Final name and symbol, chosen by Luan
 - [ ] One week of use on the phone
 
@@ -21,8 +21,9 @@ An item is checked only when it exists and its tests pass. A phase is done only 
 - [x] Main facts checked in every bundled text, with [sources](text-sources.md)
 - [ ] More measurement and practice texts
 - [x] Optional daily reminder and text size
+- [x] Slower and faster buttons while reading (0.3)
 
-## Phase 3: join the family (0.3)
+## Phase 3: join the family
 
 - [ ] Backup to `foks-data` with the shared `RepoCopy`, including restore
 - [ ] Klip and Skan send text to this app, a change to the shared base

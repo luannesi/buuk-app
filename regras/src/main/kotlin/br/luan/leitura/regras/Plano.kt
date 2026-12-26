@@ -22,6 +22,7 @@ object Plano {
 
     /** Usado até a primeira medição. */
     const val RITMO_INICIAL = 200
+    private const val PASSO = 10
     private const val RITMO_MINIMO = 100
     private const val RITMO_MAXIMO = 600
     private const val RITMO_MAXIMO_UMA_POR_VEZ = 450
@@ -42,6 +43,9 @@ object Plano {
             }
         return limitar(tecnica, (atual * fator).roundToInt(), base)
     }
+
+    /** Um toque em "mais rápido" ([passos] = 1) ou "mais devagar" (-1) durante a leitura. */
+    fun ajustar(tecnica: Tecnica, atual: Int, passos: Int, base: Int): Int = limitar(tecnica, atual + passos * PASSO, base)
 
     /** Nunca passa do dobro da velocidade medida: além disso, vira passar os olhos. */
     fun limitar(tecnica: Tecnica, ritmo: Int, base: Int): Int {
