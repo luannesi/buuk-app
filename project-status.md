@@ -6,6 +6,7 @@ Updated on 2026-12-26. Every pull request updates this file.
 |---|---|
 | Version in code | 0.2.0 |
 | Status | First version compiles and passes the automated tests; not yet seen or tried on a phone |
+| Publishing | Waits for the repository to become public: builds in private repositories used up the monthly allowance |
 
 ## Open items
 
