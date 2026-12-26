@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Foks</string>
+    <string name="ler_agora">Ler agora</string>
+    <string name="ler_selecao">Ler no Foks</string>
+    <string name="desc_widget">Um toque abre o próximo texto, no ritmo do seu treino.</string>
+</resources>

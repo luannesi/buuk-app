@@ -60,7 +60,7 @@ Starts at the measured speed, or at 200 wpm before the first measurement. After 
 ## Texts
 
 - **Curiosidades** (Curiosities): 9 measurement texts and 8 practice texts, with 77 questions.
-- **Meus textos** (My texts): pasted, shared from another app, or PDF. The PDF is read on the phone and only its text is stored.
+- **Meus textos** (My texts): pasted, shared or selected in another app, or PDF. The PDF is read on the phone and only its text is stored.
 - Long texts are split into sessions of about 500 words and resume where they stopped.
 - The user's own texts count toward time but **not** toward measured progress, because they have no questions.
 - A scanned PDF has no text: the app says so and points to Skan.
