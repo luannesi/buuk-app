@@ -1,6 +1,6 @@
-# Foks
+# Buuk
 
-Android app for practicing reading a few minutes a day and measuring speed and comprehension honestly. Written in Kotlin and Jetpack Compose. The name is provisional.
+Android app for practicing reading a few minutes a day and measuring speed and comprehension honestly. Written in Kotlin and Jetpack Compose. Previously called Foks.
 
 The user interface is in Brazilian Portuguese.
 
@@ -9,7 +9,7 @@ The user interface is in Brazilian Portuguese.
 - **Ler agora** (Read now): one tap picks the text, the technique, and the pace.
 - Five techniques: free reading, guide, phrases, overview, and one word at a time.
 - **Medição** (Measurement): three texts with questions. Progress is announced only when it exceeds what chance would explain.
-- Your own texts: pasted, shared, selected in another app through **Ler no Foks** (Read in Foks), or from PDF.
+- Your own texts: pasted, shared, selected in another app through **Ler no Buuk** (Read in Buuk), or from PDF.
 - **Links:** share a page with the app and it keeps only the article.
 - Internet is used only to open those links. Texts and results stay on the phone.
 

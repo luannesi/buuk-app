@@ -7,7 +7,7 @@ import br.luan.leitura.Modelo
 import br.luan.leitura.Tela
 
 @Composable
-fun FoksApp(modelo: Modelo) {
+fun BuukApp(modelo: Modelo) {
     val ui by modelo.ui.collectAsStateWithLifecycle()
     val inicio = { modelo.ir(Tela.Inicio) }
     when (val t = ui.tela) {

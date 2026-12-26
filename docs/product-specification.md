@@ -1,6 +1,6 @@
 # Product specification
 
-Working name: Foks. Version 2, after the [adversarial review](adversarial-review.md). This document describes the intended app. What already exists is in [project-status.md](../project-status.md), and the build order is in the [implementation plan](implementation-plan.md).
+Name: Buuk, from *book* (previously Foks). Version 2, after the [adversarial review](adversarial-review.md). This document describes the intended app. What already exists is in [project-status.md](../project-status.md), and the build order is in the [implementation plan](implementation-plan.md).
 
 The user interface is in Brazilian Portuguese; labels are quoted as they appear, with a translation.
 

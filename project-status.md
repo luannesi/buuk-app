@@ -1,4 +1,4 @@
-# Status: Foks (working name)
+# Status: Buuk (previously Foks)
 
 Updated on 2026-12-26. Every pull request updates this file.
 

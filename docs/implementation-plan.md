@@ -25,7 +25,7 @@ An item is checked only when it exists and its tests pass. A phase is done only 
 
 ## Phase 3: join the family
 
-- [ ] Backup to `foks-data` with the shared `RepoCopy`, including restore
+- [ ] Backup to `buuk-data` with the shared `RepoCopy`, including restore
 - [ ] Klip and Skan send text to this app, a change to the shared base
 
 ## Phase 4: decide with data
