@@ -6,11 +6,12 @@ An item is checked only when it exists and its tests pass. A phase is done only 
 
 - [x] Rules in pure Kotlin with tests
 - [x] First 17 texts with questions, structure checked by tests
-- [ ] Local database: own texts, reading position, and sessions
-- [ ] Home screen in the three modes, preparation, reader, questions, and result
-- [ ] Measurement and progress screens
-- [ ] Text pasted, shared, and from PDF
-- [ ] One-tap widget
+- [x] Local database: own texts, reading position, and sessions
+- [x] Home screen in the three modes, preparation, reader, questions, and result
+- [x] Measurement and progress screens
+- [x] Text pasted, shared, and from PDF
+- [x] One-tap widget
+- [ ] Review of the screens by eye: only automated tests have run so far
 - [ ] Final name and symbol, chosen by Luan
 - [ ] One week of use on the phone
 

@@ -1,6 +1,6 @@
 # 0003. PDF text extracted on the device
 
-**Status:** Accepted, not yet implemented · **Date:** 2026-12-25
+**Status:** Accepted · **Date:** 2026-12-25
 
 ## Context
 

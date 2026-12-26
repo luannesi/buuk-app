@@ -5,7 +5,7 @@ Updated on 2026-12-25. Every pull request updates this file.
 | | |
 |---|---|
 | Version in code | 0.1.0 |
-| Status | First version under verification; not yet tried on a phone |
+| Status | First version compiles and passes the automated tests; not yet seen or tried on a phone |
 
 ## Open items
 
