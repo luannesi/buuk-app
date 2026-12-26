@@ -12,6 +12,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.printToString
 import br.luan.familia.AppMode
 import br.luan.familia.ThemeMode
+import br.luan.leitura.regras.Artigo
+import br.luan.leitura.regras.Pagina
+import br.luan.leitura.regras.PaginaRecusada
 import br.luan.leitura.regras.Tecnica
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -118,8 +121,13 @@ class TelasTest {
 
         // Texto de outro app e as outras técnicas.
         val texto = List(120) { "O vento mudou de lado e ninguém percebeu a tempo." }.joinToString("\n\n")
-        compose.runOnUiThread { modelo.receber("https://exemplo.com/artigo") }
-        esperar("só link") { textos("Chegou só o link da página. Selecione o texto dela e escolha Ler no Foks.") == 1 }
+        Modelo.abrirPagina = { throw PaginaRecusada("A página não respondeu.") }
+        compose.runOnUiThread { modelo.receber("Um artigo https://exemplo.com/artigo") }
+        esperar("erro da página") { textos("A página não respondeu.") == 1 && textos("Abrir um PDF") == 1 }
+        Modelo.abrirPagina = { Artigo("Artigo do link", texto) }
+        tocar("Guardar")
+        esperar("artigo aberto pelo link") { textos("Artigo do link") == 1 && textos("Como ler") == 1 }
+        Modelo.abrirPagina = Pagina::abrir
         compose.runOnUiThread { modelo.receber(texto) }
         esperar("texto recebido") { textos("Guardar") == 1 }
         foto("10_adicionar")
@@ -139,7 +147,7 @@ class TelasTest {
         esperar("sem perguntas") { ui.tela is Tela.Resultado }
         tocar("Concluir")
         esperar("lista") { textos("Meus textos") == 1 }
-        assertEquals("guardou o lugar", sessao.palavras.size, ui.itens.first { it.proprio }.posicao)
+        assertEquals("guardou o lugar", sessao.palavras.size, ui.itens.first { it.id == meu.id }.posicao)
 
         // Os outros modos.
         compose.onNodeWithContentDescription("Ajustes").performClick()

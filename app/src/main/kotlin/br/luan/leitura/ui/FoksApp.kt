@@ -17,7 +17,7 @@ fun FoksApp(modelo: Modelo) {
         Tela.Medir -> MedirScreen(ui, modelo, inicio)
         is Tela.Adicionar -> AdicionarScreen(ui, modelo, t.texto, inicio)
         is Tela.Preparar -> PrepararScreen(modelo, t.item, inicio)
-        is Tela.Lendo -> LeitorScreen(modelo, t.leitura)
+        is Tela.Lendo -> LeitorScreen(modelo, t.leitura, ui.letra.fator)
         is Tela.Perguntas -> PerguntasScreen(modelo, t.leitura)
         is Tela.Resultado -> ResultadoScreen(ui, modelo, t.fim, inicio)
     }

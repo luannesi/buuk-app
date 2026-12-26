@@ -14,7 +14,7 @@ Ten rounds against the first draft of the specification, on 2026-12-25. Each too
 | 6 | User with ADHD | Too many choices before reading; one missed day resets everything | "Ler agora" decides; the streak forgives | Analysis; streak tested |
 | 7 | Real PDF | Hyphens, headers, page numbers, long and scanned files | Cleaning, sessions, and a message | Analysis; tested on a made-up sample, not a real PDF |
 | 8 | Guardian of the family | Progress was unreachable in Zen and Minimal | Opens from the Zen focus and today's row | Analysis |
-| 9 | Privacy auditor | Private files; self-rated comprehension recorded as measurement | No internet permission; only text kept; own texts not measured | Analysis |
+| 9 | Privacy auditor | Private files; self-rated comprehension recorded as measurement | No internet permission at the time (later limited to links, decision 0004); only text kept; own texts not measured | Analysis |
 | 10 | Android engineer | Adding waits makes the pace drift; interruptions lose the reading | The clock decides the highlight; leaving pauses | Analysis |
 
 ## Limits of the simulations
@@ -28,5 +28,5 @@ Caution has a cost: with three texts, a real gain of 20% is announced in only 43
 - The 12% variation is an assumption.
 - Nine measurement texts are enough for three measurements.
 - Repeating the test brings familiarity with the format, which may explain part of a gain.
-- Only the main facts of three texts (sticky notes, tardigrade, assembly line) were checked against sources. The other 14 were not.
+- The main facts of 16 of the 17 texts were checked; see [the sources](text-sources.md).
 - Some questions may be answerable from general knowledge.

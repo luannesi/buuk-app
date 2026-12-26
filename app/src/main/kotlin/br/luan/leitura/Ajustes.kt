@@ -15,6 +15,9 @@ val AppMode.resumo: String
             AppMode.FULL -> "Tudo: filtros e progresso no topo"
         }
 
+/** Tamanho da letra na leitura, sobre o tamanho escolhido no Android. */
+enum class Letra(val rotulo: String, val fator: Float) { PEQUENA("Pequena", 1f), MEDIA("Média", 1.2f), GRANDE("Grande", 1.5f) }
+
 /** Preferências do app. */
 class Ajustes(private val contexto: Context) {
     private val p = contexto.applicationContext.getSharedPreferences("ajustes", Context.MODE_PRIVATE)
@@ -33,6 +36,15 @@ class Ajustes(private val contexto: Context) {
         get() = p.getInt("meta", 10)
         set(v) = p.edit { putInt("meta", v) }
 
+    var letra: Letra
+        get() = Letra.entries.firstOrNull { it.name == p.getString("letra", null) } ?: Letra.MEDIA
+        set(v) = p.edit { putString("letra", v.name) }
+
+    /** A hora do lembrete, em minutos desde a meia-noite; nulo é desligado. */
+    var lembrete: Int?
+        get() = p.getInt("lembrete", -1).takeIf { it >= 0 }
+        set(v) = p.edit { putInt("lembrete", v ?: -1) }
+
     /** O ritmo do treino em cada técnica; nulo antes do primeiro treino com ela. */
     fun ritmo(t: Tecnica): Int? = p.getInt("ritmo_${t.name}", 0).takeIf { it > 0 }
 
@@ -40,5 +52,6 @@ class Ajustes(private val contexto: Context) {
 
     companion object {
         val METAS = listOf(5, 10, 15, 20)
+        val HORARIOS = listOf(7 * 60, 12 * 60 + 30, 18 * 60, 21 * 60)
     }
 }

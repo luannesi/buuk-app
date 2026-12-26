@@ -29,6 +29,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
@@ -51,7 +52,7 @@ import kotlinx.coroutines.delay
 
 /** A leitura. O destaque segue o relógio; sair do app ou apagar a tela pausa. */
 @Composable
-fun LeitorScreen(modelo: Modelo, l: Leitura) {
+fun LeitorScreen(modelo: Modelo, l: Leitura, letra: Float) {
     var saindo by remember { mutableStateOf(false) }
     val janela = LocalActivity.current?.window
     DisposableEffect(janela) {
@@ -74,7 +75,7 @@ fun LeitorScreen(modelo: Modelo, l: Leitura) {
     ) { margem ->
         Box(Modifier.fillMaxSize().padding(margem), Alignment.TopCenter) {
             when {
-                l.tecnica == Tecnica.PALAVRA -> UmaPorVez(l)
+                l.tecnica == Tecnica.PALAVRA -> UmaPorVez(l, letra)
                 // Pausado, o texto some: senão daria para ler com o relógio parado.
                 l.linha == null && !l.andando ->
                     Text(
@@ -83,7 +84,7 @@ fun LeitorScreen(modelo: Modelo, l: Leitura) {
                         style = MaterialTheme.typography.bodyLarge,
                         color = Familia.tokens.text2,
                     )
-                else -> TextoInteiro(l)
+                else -> TextoInteiro(l, letra)
             }
         }
     }
@@ -118,16 +119,18 @@ private fun Botoes(modelo: Modelo, l: Leitura) {
     }
 }
 
+private fun TextStyle.vezes(fator: Float) = copy(fontSize = fontSize * fator, lineHeight = lineHeight * fator)
+
 @Composable
-private fun UmaPorVez(l: Leitura) {
+private fun UmaPorVez(l: Leitura, letra: Float) {
     val palavra = l.destaque?.let { l.palavras[it.first].texto }.orEmpty()
     Box(Modifier.fillMaxSize().padding(horizontal = Space.screen), Alignment.Center) {
-        Text(palavra, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+        Text(palavra, style = MaterialTheme.typography.headlineMedium.vezes(letra), textAlign = TextAlign.Center)
     }
 }
 
 @Composable
-private fun TextoInteiro(l: Leitura) {
+private fun TextoInteiro(l: Leitura, letra: Float) {
     val t = Familia.tokens
     val rolagem = rememberScrollState()
     var medidas by remember { mutableStateOf<TextLayoutResult?>(null) }
@@ -178,7 +181,7 @@ private fun TextoInteiro(l: Leitura) {
                     val d = l.destaque ?: return@drawBehind
                     drawPath(m.getPathForRange(l.palavras[d.first].inicio, l.palavras[d.last].fim), t.accentTint)
                 },
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.bodyLarge.vezes(letra),
             color = t.text,
             onTextLayout = { medidas = it },
         )

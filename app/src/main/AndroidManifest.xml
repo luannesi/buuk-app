@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sem permissão de internet: nada do que se lê sai do celular. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Só para abrir o link que a pessoa manda (docs/adr/app/0004). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Só para o lembrete, que vem desligado. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:name=".Foks"
@@ -47,6 +52,15 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_ler" />
+        </receiver>
+
+        <receiver
+            android:name=".Lembrete"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
         </receiver>
     </application>
 </manifest>

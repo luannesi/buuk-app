@@ -1,5 +1,8 @@
 package br.luan.leitura.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,6 +25,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import br.luan.familia.ActionRow
 import br.luan.familia.AppFilterChip
 import br.luan.familia.AppIcons
@@ -37,10 +42,12 @@ import br.luan.familia.SectionLabel
 import br.luan.familia.SettingsNote
 import br.luan.familia.SettingsPage
 import br.luan.familia.Space
+import br.luan.familia.SwitchRow
 import br.luan.familia.ThemeSection
 import br.luan.familia.ZenFocus
 import br.luan.leitura.Ajustes
 import br.luan.leitura.Item
+import br.luan.leitura.Letra
 import br.luan.leitura.Modelo
 import br.luan.leitura.Tela
 import br.luan.leitura.Ui
@@ -106,7 +113,14 @@ fun AdicionarScreen(ui: Ui, modelo: Modelo, recebido: String, onVoltar: () -> Un
         topBar = { AppTopBar("Adicionar texto", onBack = onVoltar) },
         bottomBar = {
             BottomActions(Modifier.imePadding()) {
-                PrimaryButton("Guardar", { modelo.adicionar(titulo, texto) }, Modifier.weight(1f), AppIcons.Check, enabled = !ui.trazendo)
+                PrimaryButton(
+                    "Guardar",
+                    { modelo.adicionar(titulo, texto) },
+                    Modifier.weight(1f),
+                    AppIcons.Check,
+                    enabled =
+                        ui.trazendo == null,
+                )
             }
         },
     ) { margem ->
@@ -116,8 +130,8 @@ fun AdicionarScreen(ui: Ui, modelo: Modelo, recebido: String, onVoltar: () -> Un
         ) {
             ui.aviso?.let { InlineNotice(it, Modifier.padding(horizontal = Space.screen), kind = NoticeKind.WARNING) }
             ActionRow(
-                if (ui.trazendo) "Lendo o PDF…" else "Abrir um PDF",
-                { if (!ui.trazendo) abrir.launch(arrayOf("application/pdf")) },
+                ui.trazendo ?: "Abrir um PDF",
+                { if (ui.trazendo == null) abrir.launch(arrayOf("application/pdf")) },
                 summary = "Só o texto é guardado, neste celular",
                 icon = AppIcons.FileText,
             )
@@ -133,12 +147,12 @@ fun AdicionarScreen(ui: Ui, modelo: Modelo, recebido: String, onVoltar: () -> Un
                 texto,
                 { texto = it },
                 Modifier.fillMaxWidth().padding(horizontal = Space.screen),
-                label = { Text("Cole o texto aqui") },
+                label = { Text("Cole o texto ou o link aqui") },
                 minLines = 8,
                 maxLines = 14,
                 shape = MaterialTheme.shapes.small,
             )
-            SettingsNote("Em outro app, selecione um texto e escolha Ler no Foks, ou use Compartilhar.")
+            SettingsNote("Em outro app, selecione um texto e escolha Ler no Foks, ou compartilhe a página com o Foks.")
         }
     }
 }
@@ -154,9 +168,44 @@ fun AjustesScreen(ui: Ui, modelo: Modelo, onVoltar: () -> Unit) {
             Ajustes.METAS.forEach { m -> AppFilterChip(ui.meta == m, "$m min", { modelo.meta(m) }) }
         }
         SettingsNote("Só o tempo de leitura conta. Um dia de folga por semana não zera a sequência.")
+        LembreteSection(ui.lembrete, modelo::lembrete)
+        SectionLabel("Letra na leitura")
+        Row(Modifier.padding(horizontal = Space.screen), Arrangement.spacedBy(Space.s)) {
+            Letra.entries.forEach { l -> AppFilterChip(ui.letra == l, l.rotulo, { modelo.letra(l) }) }
+        }
         SectionLabel("Leitura")
         ActionRow("Progresso", { modelo.ir(Tela.Andamento) }, summary = "Tempo, velocidade e compreensão", icon = AppIcons.History)
         SectionLabel("Privacidade")
-        SettingsNote("O app não acessa a internet. Textos e resultados ficam só neste celular.")
+        SettingsNote("A internet só é usada para abrir os links que você manda. Textos e resultados ficam só neste celular.")
+    }
+}
+
+/** O aviso de notificações do Android só aparece quando a pessoa liga o lembrete. */
+@Composable
+private fun LembreteSection(hora: Int?, onMudar: (Int?) -> Unit) {
+    val contexto = LocalContext.current
+    var recusado by rememberSaveable { mutableStateOf(false) }
+    val padrao = Ajustes.HORARIOS.last()
+    val pedir =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { aceitou ->
+            recusado = !aceitou
+            if (aceitou) onMudar(padrao)
+        }
+    SectionLabel("Lembrete")
+    SwitchRow("Lembrar de ler", hora != null, { ligar ->
+        val liberado =
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                ContextCompat.checkSelfPermission(contexto, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+        when {
+            !ligar -> onMudar(null)
+            liberado -> onMudar(padrao)
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> pedir.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }, summary = "Uma vez por dia, só se a meta ainda não foi cumprida")
+    if (recusado) SettingsNote("O Android não liberou as notificações. Libere nas configurações do app para usar o lembrete.")
+    if (hora != null) {
+        Row(Modifier.padding(horizontal = Space.screen), Arrangement.spacedBy(Space.s)) {
+            Ajustes.HORARIOS.forEach { h -> AppFilterChip(hora == h, "%d:%02d".format(h / 60, h % 60), { onMudar(h) }) }
+        }
     }
 }

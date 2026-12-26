@@ -8,11 +8,14 @@ import br.luan.familia.AppMode
 import br.luan.familia.ThemeMode
 import br.luan.familia.excerpt
 import br.luan.familia.plainText
+import br.luan.leitura.regras.Artigo
 import br.luan.leitura.regras.Biblioteca
 import br.luan.leitura.regras.Comparacao
 import br.luan.leitura.regras.Limpeza
 import br.luan.leitura.regras.Medicao
 import br.luan.leitura.regras.Medida
+import br.luan.leitura.regras.Pagina
+import br.luan.leitura.regras.PaginaRecusada
 import br.luan.leitura.regras.Palavras
 import br.luan.leitura.regras.Plano
 import br.luan.leitura.regras.Progresso
@@ -74,6 +77,8 @@ data class Ui(
     val modo: AppMode,
     val tema: ThemeMode,
     val meta: Int,
+    val letra: Letra,
+    val lembrete: Int?,
     val tela: Tela = Tela.Inicio,
     val itens: List<Item> = emptyList(),
     val sessoes: List<Sessao> = emptyList(),
@@ -84,7 +89,8 @@ data class Ui(
     val termo: String = "",
     val filtro: Filtro = Filtro.TODOS,
     val aviso: String? = null,
-    val trazendo: Boolean = false,
+    /** O que está sendo aberto agora, para mostrar na tela. */
+    val trazendo: String? = null,
     val carregado: Boolean = false,
 )
 
@@ -100,7 +106,7 @@ class Modelo(app: Application) : AndroidViewModel(app) {
         )
     }
 
-    private val estado = MutableStateFlow(Ui(ajustes.modo, ajustes.tema, ajustes.meta))
+    private val estado = MutableStateFlow(Ui(ajustes.modo, ajustes.tema, ajustes.meta, ajustes.letra, ajustes.lembrete))
     val ui: StateFlow<Ui> = estado.asStateFlow()
 
     fun aoAbrir() = viewModelScope.launch { carregar() }
@@ -216,6 +222,17 @@ class Modelo(app: Application) : AndroidViewModel(app) {
         ajustes.meta = m
         estado.update { it.copy(meta = m) }
         viewModelScope.launch { carregar() }
+    }
+
+    fun letra(l: Letra) {
+        ajustes.letra = l
+        estado.update { it.copy(letra = l) }
+    }
+
+    fun lembrete(minutos: Int?) {
+        ajustes.lembrete = minutos
+        Lembrete.marcar(getApplication())
+        estado.update { it.copy(lembrete = minutos) }
     }
 
     // Leitura
@@ -359,17 +376,25 @@ class Modelo(app: Application) : AndroidViewModel(app) {
 
     // Textos da pessoa
 
-    /** Texto vindo de outro app. Um link sozinho não traz o texto da página, e o app não acessa a internet. */
+    /** Texto vindo de outro app. Se é só um link, abre a página e fica com o artigo. */
     fun receber(texto: String) {
-        val soLink = SO_LINK.matches(texto.trim())
-        ir(Tela.Adicionar(if (soLink) "" else texto))
-        if (soLink) {
-            estado.update { it.copy(aviso = "Chegou só o link da página. Selecione o texto dela e escolha Ler no Foks.") }
-        }
+        ir(Tela.Adicionar(texto))
+        Pagina.link(texto)?.let { trazerPagina(it, texto) }
     }
+
+    /** O link continua no campo: se a página não abrir, dá para tentar de novo. */
+    private fun trazerPagina(link: String, recebido: String) =
+        trazer("Abrindo a página…", recebido) {
+            val artigo = abrirPagina(link)
+            artigo.titulo.ifEmpty { link.substringAfter("://").substringBefore('/') } to artigo.texto
+        }
 
     fun adicionar(titulo: String, texto: String) =
         viewModelScope.launch {
+            Pagina.link(texto)?.let {
+                trazerPagina(it, texto)
+                return@launch
+            }
             val limpo = Limpeza.colado(texto)
             if (Palavras.contar(limpo) < MINIMO_DE_PALAVRAS) {
                 estado.update { it.copy(aviso = "Cole um texto com pelo menos $MINIMO_DE_PALAVRAS palavras") }
@@ -379,24 +404,29 @@ class Modelo(app: Application) : AndroidViewModel(app) {
         }
 
     fun trazerPdf(uri: Uri) =
+        trazer("Lendo o PDF…", "") { LeitorPdf.nome(getApplication(), uri) to LeitorPdf.ler(getApplication(), uri) }
+
+    private fun trazer(aviso: String, recebido: String, buscar: () -> Pair<String, String>) =
         viewModelScope.launch {
-            estado.update { it.copy(tela = Tela.Adicionar(), trazendo = true, aviso = null) }
-            try {
-                val app = getApplication<Application>()
-                val (nome, texto) = withContext(Dispatchers.IO) { LeitorPdf.nome(app, uri) to LeitorPdf.ler(app, uri) }
-                guardar(nome, texto)
-            } catch (e: PdfRecusado) {
-                estado.update { it.copy(aviso = e.message) }
-            } finally {
-                estado.update { it.copy(trazendo = false) }
-            }
+            val tela = Tela.Adicionar(recebido)
+            estado.update { it.copy(tela = tela, trazendo = aviso, aviso = null) }
+            val resultado = withContext(Dispatchers.IO) { runCatching(buscar) }
+            // A pessoa pode ter voltado enquanto abria: o texto é guardado, mas a tela dela não muda.
+            val esperando = estado.value.tela == tela
+            estado.update { it.copy(trazendo = null) }
+            resultado
+                .onSuccess { (titulo, texto) -> guardar(titulo, texto, esperando) }
+                .onFailure { e ->
+                    if (e !is PdfRecusado && e !is PaginaRecusada) throw e
+                    if (esperando) estado.update { it.copy(aviso = e.message) }
+                }
         }
 
-    private suspend fun guardar(titulo: String, texto: String) {
+    private suspend fun guardar(titulo: String, texto: String, abrir: Boolean = true) {
         val t = TextoProprio(titulo = titulo, palavras = Palavras.contar(texto))
         withContext(Dispatchers.IO) { db.guardar(t, texto) }
         carregar()
-        ir(Tela.Preparar(Item(t.id, t.titulo, "Meu texto", t.palavras, true)))
+        if (abrir) ir(Tela.Preparar(Item(t.id, t.titulo, "Meu texto", t.palavras, true)))
     }
 
     /** Devolve o que é preciso para desfazer. */
@@ -419,9 +449,11 @@ class Modelo(app: Application) : AndroidViewModel(app) {
             ir(Tela.Preparar(i.copy(posicao = 0)))
         }
 
-    private companion object {
-        val SO_LINK = Regex("https?://\\S+", RegexOption.IGNORE_CASE)
-        const val MINIMO_PARA_GUARDAR = 10_000L
-        const val MINIMO_DE_PALAVRAS = 20
+    companion object {
+        /** Trocado nos testes, que não usam a internet. */
+        internal var abrirPagina: (String) -> Artigo = Pagina::abrir
+
+        private const val MINIMO_PARA_GUARDAR = 10_000L
+        private const val MINIMO_DE_PALAVRAS = 20
     }
 }

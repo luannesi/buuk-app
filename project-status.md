@@ -1,10 +1,10 @@
 # Status: Foks (working name)
 
-Updated on 2026-12-25. Every pull request updates this file.
+Updated on 2026-12-26. Every pull request updates this file.
 
 | | |
 |---|---|
-| Version in code | 0.1.0 |
+| Version in code | 0.2.0 |
 | Status | First version compiles and passes the automated tests; not yet seen or tried on a phone |
 
 ## Open items
