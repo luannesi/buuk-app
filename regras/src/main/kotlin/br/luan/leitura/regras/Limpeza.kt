@@ -2,7 +2,8 @@ package br.luan.leitura.regras
 
 /** Transforma o texto cru de um PDF, linha por linha da página, em parágrafos que se leem bem na tela. */
 object Limpeza {
-    private val numeroDePagina = Regex("^[-–—\\s]*(p[áa]g(ina)?\\.?\\s*)?\\d{1,4}(\\s*(/|de)\\s*\\d{1,4})?[-–—\\s]*$", RegexOption.IGNORE_CASE)
+    private val numeroDePagina =
+        Regex("^[-–—\\s]*(p[áa]g(ina)?\\.?\\s*)?\\d{1,4}(\\s*(/|de)\\s*\\d{1,4})?[-–—\\s]*$", RegexOption.IGNORE_CASE)
     private val fimDeFrase = Regex("[.!?…:][\"'”’»)\\]]*$")
     private val hifenNoFim = Regex("\\p{L}[-\u00AD]$")
 

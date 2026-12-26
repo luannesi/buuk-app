@@ -9,7 +9,10 @@ import java.io.File
 class BibliotecaTest {
     private val textos =
         Biblioteca.ler(
-            listOf("../app/src/main/assets/textos.txt", "app/src/main/assets/textos.txt").map(::File).first(File::exists).readText(),
+            listOf(
+                "../app/src/main/assets/textos-do-app.txt",
+                "app/src/main/assets/textos-do-app.txt",
+            ).map(::File).first(File::exists).readText(),
         )
     private val perguntas = textos.flatMap { it.perguntas }
 

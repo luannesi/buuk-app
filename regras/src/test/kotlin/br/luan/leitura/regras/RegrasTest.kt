@@ -146,8 +146,14 @@ class RegrasTest {
         val limpo =
             Limpeza.paragrafos(
                 listOf(
-                    pagina(1, "O estudo mostrou que a leitura em telas pequenas exige mais aten-\nção do leitor. Para medi-\nla, usamos três textos do mesmo tama-"),
-                    pagina(2, "nho e várias perguntas de compreensão.\nO segundo parágrafo começa aqui e continua por mais de uma linha até\nterminar."),
+                    pagina(
+                        1,
+                        "O estudo mostrou que a leitura em telas pequenas exige mais aten-\nção do leitor. Para medi-\nla, usamos três textos do mesmo tama-",
+                    ),
+                    pagina(
+                        2,
+                        "nho e várias perguntas de compreensão.\nO segundo parágrafo começa aqui e continua por mais de uma linha até\nterminar.",
+                    ),
                     pagina(3, "Fim em 2024."),
                 ),
             )
@@ -163,7 +169,10 @@ class RegrasTest {
     }
 
     @Test fun textoLongoViraSessoes() {
-        val p = Palavras.separar(List(40) { "Uma frase com exatamente dez palavras para testar a divisão. ".repeat(7).trim() }.joinToString("\n\n"))
+        val p =
+            Palavras.separar(
+                List(40) { "Uma frase com exatamente dez palavras para testar a divisão. ".repeat(7).trim() }.joinToString("\n\n"),
+            )
         var i = 0
         val sessoes = mutableListOf<Int>()
         while (i < p.size) {

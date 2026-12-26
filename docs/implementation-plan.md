@@ -1,0 +1,30 @@
+# Implementation plan
+
+An item is checked only when it exists and its tests pass. A phase is done only when CI passes and Luan has tried it on his phone.
+
+## Phase 1: read and measure (0.1)
+
+- [x] Rules in pure Kotlin with tests
+- [x] First 17 texts with questions, structure checked by tests
+- [ ] Local database: own texts, reading position, and sessions
+- [ ] Home screen in the three modes, preparation, reader, questions, and result
+- [ ] Measurement and progress screens
+- [ ] Text pasted, shared, and from PDF
+- [ ] One-tap widget
+- [ ] Final name and symbol, chosen by Luan
+- [ ] One week of use on the phone
+
+## Phase 2: keep the habit (0.2)
+
+- [ ] Facts checked in every bundled text
+- [ ] More measurement and practice texts
+- [ ] Optional daily reminder and text size
+
+## Phase 3: join the family (0.3)
+
+- [ ] Backup to `foks-data` with the shared `RepoCopy`, including restore
+- [ ] Klip and Skan send text to this app, a change to the shared base
+
+## Phase 4: decide with data
+
+- [ ] Compare techniques on the user's own data and drop what does not help

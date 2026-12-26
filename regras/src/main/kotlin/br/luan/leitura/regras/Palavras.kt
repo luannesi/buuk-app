@@ -18,7 +18,25 @@ object Palavras {
 
     // O ponto delas não termina a frase.
     private val abreviaturas =
-        setOf("dr.", "dra.", "sr.", "sra.", "prof.", "profa.", "ex.", "etc.", "p.", "pp.", "fig.", "nº.", "n.", "vol.", "séc.", "av.", "al.")
+        setOf(
+            "dr.",
+            "dra.",
+            "sr.",
+            "sra.",
+            "prof.",
+            "profa.",
+            "ex.",
+            "etc.",
+            "p.",
+            "pp.",
+            "fig.",
+            "nº.",
+            "n.",
+            "vol.",
+            "séc.",
+            "av.",
+            "al.",
+        )
 
     fun separar(texto: String): List<Palavra> {
         val lista = mutableListOf<Palavra>()
@@ -26,7 +44,8 @@ object Palavras {
             val fim = m.range.last + 1
             if (m.value.none(Char::isLetterOrDigit)) {
                 val anterior = lista.removeLastOrNull() ?: continue
-                lista += anterior.copy(fim = fim, texto = texto.substring(anterior.inicio, fim), pausa = maxOf(anterior.pausa, Pausa.TRECHO))
+                lista +=
+                    anterior.copy(fim = fim, texto = texto.substring(anterior.inicio, fim), pausa = maxOf(anterior.pausa, Pausa.TRECHO))
             } else {
                 lista += Palavra(m.range.first, fim, m.value, pausa(m.value))
             }
