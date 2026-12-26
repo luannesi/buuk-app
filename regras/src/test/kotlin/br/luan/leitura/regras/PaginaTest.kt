@@ -52,8 +52,8 @@ class PaginaTest {
     }
 
     @Test fun juntaArtigoDivididoEmSecoes() {
-        val a =
-            conferir(noticia("<div class='texto'><section><p>$paragrafo um</p></section><section><p>$paragrafo dois</p></section></div>"))
+        val secoes = listOf("um", "dois").joinToString("") { "<section><p>$paragrafo $it</p></section>" }
+        val a = conferir(noticia("<div class='texto'>$secoes</div>"))
         assertTrue(a.texto.endsWith("dois") && " um\n\n" in a.texto)
     }
 
