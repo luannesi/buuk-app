@@ -79,4 +79,4 @@ The [family layout](adr/family/0004-three-usage-modes.md), without exceptions.
 
 ## Privacy
 
-No internet permission, no account, no usage reporting. A later backup phase would be the first reason to request internet access.
+Version 0.1 has no internet permission. Version 0.2 will request it only to open links the user sends. No account and no usage reporting.

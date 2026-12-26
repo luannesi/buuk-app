@@ -14,8 +14,9 @@ An item is checked only when it exists and its tests pass. A phase is done only 
 - [ ] Final name and symbol, chosen by Luan
 - [ ] One week of use on the phone
 
-## Phase 2: keep the habit (0.2)
+## Phase 2: read the web and keep the habit (0.2)
 
+- [ ] Open the article from a shared link. Requires internet permission, used only for links the user sends (decided by Luan on 2026-12-25). Pages behind a login may not work
 - [ ] Facts checked in every bundled text
 - [ ] More measurement and practice texts
 - [ ] Optional daily reminder and text size
