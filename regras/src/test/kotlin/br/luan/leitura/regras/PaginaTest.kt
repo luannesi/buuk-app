@@ -38,7 +38,8 @@ class PaginaTest {
         val a =
             conferir(
                 noticia(
-                    "<main><article><h1>Ler na tela</h1><p>Primeiro par&aacute;grafo, com <a href='x'>um link</a>&nbsp;no meio. $paragrafo" +
+                    "<main><article><h1>Ler na tela</h1><p>Primeiro par&aacute;grafo, com <a href='x'>um link</a>&nbsp;no meio. " +
+                        paragrafo +
                         "<p>Segundo, sem fechar o anterior.<br>$paragrafo</p><h2>Um subt&iacute;tulo</h2><!-- nada --><p>$paragrafo</p>" +
                         "<h2>Leia também</h2></article></main>",
                 ),
