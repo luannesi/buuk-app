@@ -28,5 +28,5 @@ Caution has a cost: with three texts, a real gain of 20% is announced in only 43
 - The 12% variation is an assumption.
 - Nine measurement texts are enough for three measurements.
 - Repeating the test brings familiarity with the format, which may explain part of a gain.
-- The main facts of 16 of the 17 texts were checked; see [the sources](text-sources.md).
+- The main facts of the 17 texts were checked against search results; see [the sources](text-sources.md).
 - Some questions may be answerable from general knowledge.

@@ -17,10 +17,10 @@ An item is checked only when it exists and its tests pass. A phase is done only 
 
 ## Phase 2: read the web and keep the habit (0.2)
 
-- [ ] Open the article from a shared link. Requires internet permission, used only for links the user sends (decided by Luan on 2026-12-25). Pages behind a login may not work
-- [ ] Facts checked in every bundled text
+- [x] Open the article from a shared link. Internet is used only for links the user sends (decided by Luan on 2026-12-25). Tested with sample pages, not yet with real sites
+- [x] Main facts checked in every bundled text, with [sources](text-sources.md)
 - [ ] More measurement and practice texts
-- [ ] Optional daily reminder and text size
+- [x] Optional daily reminder and text size
 
 ## Phase 3: join the family (0.3)
 

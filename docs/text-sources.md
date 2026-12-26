@@ -18,4 +18,4 @@ Main facts checked on 2026-12-25 and 2026-12-26 against search results, not agai
 | lembrar | [Roediger and Karpicke, 2006](https://pubmed.ncbi.nlm.nih.gov/16507066/) |
 | chuva | [MIT](https://news.mit.edu/2015/rainfall-can-release-aerosols-0114) |
 | bilhete, tardigrado, montagem | Checked on 2026-12-25; links not recorded |
-| ceu | **Not checked yet** |
+| ceu | [Physics FAQ](https://math.ucr.edu/home/baez/physics/General/BlueSky/blue_sky.html), [Royal Observatory Greenwich](https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue). The blue sunset on Mars still needs a source |
