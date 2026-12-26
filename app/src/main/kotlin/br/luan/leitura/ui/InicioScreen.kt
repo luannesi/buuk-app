@@ -97,7 +97,7 @@ fun InicioScreen(ui: Ui, modelo: Modelo, todos: Boolean) {
             }
         else ->
             MainScreen(
-                title = "Foks",
+                title = "Buuk",
                 mode = ui.modo,
                 onSettings = { modelo.ir(Tela.Ajustes) },
                 term = ui.termo,

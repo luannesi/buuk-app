@@ -18,7 +18,7 @@ object Pagina {
     private const val ESPERA = 12_000
     private const val PALAVRAS_JUNTO = 25
     private const val SEM_TEXTO =
-        "Não encontrei o texto dessa página. Se ela pede login ou assinatura, abra no navegador, selecione o texto e escolha Ler no Foks."
+        "Não encontrei o texto dessa página. Se ela pede login ou assinatura, abra no navegador, selecione o texto e escolha Ler no Buuk."
 
     private val link = Regex("https?://[^\\s<>\"]+", RegexOption.IGNORE_CASE)
     private val charset = Regex("charset\\s*=\\s*[\"']?([\\w-]+)", RegexOption.IGNORE_CASE)
@@ -58,7 +58,7 @@ object Pagina {
             c.instanceFollowRedirects = false
             c.connectTimeout = ESPERA
             c.readTimeout = ESPERA
-            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) Foks")
+            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) Buuk")
             c.setRequestProperty("Accept", "text/html")
             c.setRequestProperty("Accept-Language", "pt-BR,pt;q=0.9,en;q=0.5")
             try {

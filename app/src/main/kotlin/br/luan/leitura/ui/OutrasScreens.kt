@@ -152,7 +152,7 @@ fun AdicionarScreen(ui: Ui, modelo: Modelo, recebido: String, onVoltar: () -> Un
                 maxLines = 14,
                 shape = MaterialTheme.shapes.small,
             )
-            SettingsNote("Em outro app, selecione um texto e escolha Ler no Foks, ou compartilhe a página com o Foks.")
+            SettingsNote("Em outro app, selecione um texto e escolha Ler no Buuk, ou compartilhe a página com o Buuk.")
         }
     }
 }

@@ -114,6 +114,10 @@ class RegrasTest {
         assertEquals(400, Plano.proximoRitmo(Tecnica.GUIA, 400, 4, 4, 200))
         assertEquals(450, Plano.proximoRitmo(Tecnica.PALAVRA, 450, 4, 4, 300))
         assertEquals(180, Plano.proximoRitmo(Tecnica.GUIA, 200, 2, 4, 200))
+        assertEquals(210, Plano.ajustar(Tecnica.GUIA, 200, 1, 200))
+        assertEquals(190, Plano.ajustar(Tecnica.GUIA, 200, -1, 200))
+        assertEquals("para no dobro da velocidade medida", 400, Plano.ajustar(Tecnica.GUIA, 395, 1, 200))
+        assertEquals("não fica lento demais", 100, Plano.ajustar(Tecnica.GUIA, 100, -1, 200))
         assertEquals("sem perguntas, não muda", 200, Plano.proximoRitmo(Tecnica.GUIA, 200, 0, 0, 200))
         assertTrue("uma por vez só por escolha", (0..20).none { Plano.tecnica(it) == Tecnica.PALAVRA })
     }

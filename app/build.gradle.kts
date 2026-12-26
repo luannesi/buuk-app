@@ -20,8 +20,8 @@ android {
         applicationId = "br.luan.leitura"
         minSdk = 30
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
 
     // Signing key of the published builds, from the environment (docs/apk-signing.md).

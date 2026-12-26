@@ -96,6 +96,17 @@ class TelasTest {
         val guia = (ui.tela as Tela.Lendo).leitura
         passar(20)
         esperar("destaque andou") { guia.bloco > 10 }
+
+        // Muda o ritmo sem sair do lugar e sem parar.
+        val antes = guia.ppm
+        val lugar = guia.bloco
+        compose.onNodeWithContentDescription("Mais rápido").performClick()
+        compose.onNodeWithContentDescription("Mais rápido").performClick()
+        assertEquals(antes + 20, guia.ppm)
+        assertEquals("fica guardado", antes + 20, modelo.ritmo(Tecnica.GUIA))
+        assertTrue("continuou no lugar", guia.andando && guia.bloco in lugar..lugar + 2)
+        compose.onNodeWithContentDescription("Mais devagar").performClick()
+        assertEquals(antes + 10, guia.ppm)
         tocar("Pausar")
         foto("08_guia")
         val onde = guia.bloco

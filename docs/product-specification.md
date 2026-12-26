@@ -1,6 +1,6 @@
 # Product specification
 
-Working name: Foks. Version 2, after the [adversarial review](adversarial-review.md). This document describes the intended app. What already exists is in [project-status.md](../project-status.md), and the build order is in the [implementation plan](implementation-plan.md).
+Name: Buuk, from *book* (previously Foks). Version 2, after the [adversarial review](adversarial-review.md). This document describes the intended app. What already exists is in [project-status.md](../project-status.md), and the build order is in the [implementation plan](implementation-plan.md).
 
 The user interface is in Brazilian Portuguese; labels are quoted as they appear, with a translation.
 
@@ -49,6 +49,8 @@ There is no comparison with other people: no reliable norm for adults reading in
 ## Training pace
 
 Starts at the measured speed, or at 200 wpm before the first measurement. After a practice text with four questions: all correct raises it 5%, one wrong keeps it, two or more wrong lower it 10%. Each technique has its own pace.
+
+During a guided reading, **Mais devagar** (Slower) and **Mais rápido** (Faster) change the pace by 10 wpm without losing the place, within the same limits. The chosen pace is kept, and the next adjustment starts from it. Free reading has no buttons, because its pace belongs to the reader.
 
 ## Daily progress
 

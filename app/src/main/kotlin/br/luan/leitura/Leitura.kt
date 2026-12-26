@@ -33,7 +33,7 @@ class Leitura(
     /** Posição da primeira palavra do trecho no texto inteiro. */
     val inicio: Int,
     val tecnica: Tecnica,
-    val ppm: Int,
+    ppm: Int,
     val perguntas: List<Pergunta>,
     /** Grupo da medição, ou zero na prática, e qual texto dela é este. */
     val teste: Int = 0,
@@ -41,12 +41,13 @@ class Leitura(
 ) {
     val palavras = Palavras.separar(trecho)
     val semente = System.nanoTime()
-    val linha: LinhaDoTempo? =
-        if (tecnica.guiada) {
-            LinhaDoTempo(palavras, if (tecnica == Tecnica.BLOCOS) Blocos.montar(palavras) else palavras.indices.map { it..it }, ppm)
-        } else {
-            null
-        }
+    private val blocos = if (tecnica == Tecnica.BLOCOS) Blocos.montar(palavras) else palavras.indices.map { it..it }
+
+    /** O ritmo do destaque. Pode mudar no meio da leitura. */
+    var ppm by mutableStateOf(ppm)
+        private set
+    var linha: LinhaDoTempo? = if (tecnica.guiada) LinhaDoTempo(palavras, blocos, ppm) else null
+        private set
     private val cronometro = Cronometro(SystemClock::elapsedRealtime)
 
     /** Quanto o destaque foi levado para a frente ou para trás em relação ao tempo lido. */
@@ -57,7 +58,7 @@ class Leitura(
     var bloco by mutableStateOf(0)
         private set
     val ms get() = cronometro.ms
-    val chegouAoFim get() = linha != null && cronometro.ms + desvio >= linha.total
+    val chegouAoFim get() = linha?.let { cronometro.ms + desvio >= it.total } ?: false
 
     /** As palavras em destaque agora. */
     val destaque: IntRange? get() = linha?.blocos?.getOrNull(bloco)
@@ -79,6 +80,16 @@ class Leitura(
         bloco = l.blocoEm(agora)
         if (agora >= l.total) pausar()
         return (l.inicio(bloco + 1) - agora).coerceIn(1, 100)
+    }
+
+    /** Muda o ritmo sem sair do lugar: o destaque continua no mesmo bloco. */
+    fun mudarRitmo(novo: Int) {
+        if (linha == null || novo == ppm) return
+        acompanhar()
+        val nova = LinhaDoTempo(palavras, blocos, novo)
+        ppm = novo
+        linha = nova
+        desvio = nova.inicio(bloco) - cronometro.ms
     }
 
     fun voltarFrase() {

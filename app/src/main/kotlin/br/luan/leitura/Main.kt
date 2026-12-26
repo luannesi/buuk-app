@@ -16,7 +16,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.luan.familia.Familia
 import br.luan.familia.FamiliaTheme
 import br.luan.familia.isDark
-import br.luan.leitura.ui.FoksApp
+import br.luan.leitura.ui.BuukApp
 
 /** Abre o app, recebe textos e PDFs compartilhados e atende o widget. */
 class Main : ComponentActivity() {
@@ -29,7 +29,7 @@ class Main : ComponentActivity() {
         setContent {
             val ui by modelo.ui.collectAsStateWithLifecycle()
             FamiliaTheme(dark = ui.tema.isDark()) {
-                Surface(Modifier.fillMaxSize(), color = Familia.tokens.bg) { FoksApp(modelo) }
+                Surface(Modifier.fillMaxSize(), color = Familia.tokens.bg) { BuukApp(modelo) }
             }
         }
     }

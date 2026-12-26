@@ -307,6 +307,15 @@ class Modelo(app: Application) : AndroidViewModel(app) {
         ir(Tela.Lendo(l))
     }
 
+    /** O ritmo escolhido durante a leitura vale também para as próximas com esta técnica. */
+    fun mudarRitmo(l: Leitura, passos: Int) {
+        val novo = Plano.ajustar(l.tecnica, l.ppm, passos, base)
+        l.mudarRitmo(novo)
+        ajustes.ritmo(l.tecnica, novo)
+    }
+
+    fun podeMudarRitmo(l: Leitura, passos: Int) = Plano.ajustar(l.tecnica, l.ppm, passos, base) != l.ppm
+
     fun terminei(l: Leitura) {
         l.pausar()
         val valida = Medicao.validade(l.palavras.size, l.ms) == Validade.VALE

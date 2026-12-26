@@ -2,6 +2,14 @@
 
 Based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [semantic versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-26
+
+### Added
+- Slower and faster buttons while reading with the guide, phrases, or one word at a time. The pace changes without losing the place and is kept for the next readings.
+
+### Changed
+- The app is now called Buuk (previously Foks). The internal identifier is the same, so the update keeps all data.
+
 ## [0.2.0] - 2026-12-26
 
 ### Added

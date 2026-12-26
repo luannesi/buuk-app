@@ -12,7 +12,7 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Foks"
+rootProject.name = "Buuk"
 include(":app")
 include(":regras")
 include(":familia")
